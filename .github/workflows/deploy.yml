@@ -74,7 +74,10 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          # The series, not one patch release: GitHub's newer runner images only
+          # carry the latest patch of each Ruby series, so "3.3.5" stopped existing
+          # when ubuntu-latest moved to Ubuntu 26.04.
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
