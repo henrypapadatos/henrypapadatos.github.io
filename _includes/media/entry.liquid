@@ -1,0 +1,17 @@
+{% comment %}
+  One article in a list on the Media page. The whole entry is the link.
+  Takes `item`, an entry from _data/media.yml.
+{% endcomment %}
+<article class="media-entry">
+  <a href="{{ include.item.url }}" target="_blank" rel="noopener">
+    {% include media/meta.liquid item=include.item %}
+    <h3
+      class="media-entry-title media-hl"
+      {% if include.item.lang %}
+        lang="{{ include.item.lang }}"
+      {% endif %}
+    >
+      {{ include.item.title }}
+    </h3>
+  </a>
+</article>

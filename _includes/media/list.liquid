@@ -1,0 +1,20 @@
+{% comment %}
+  A list of articles on the Media page, set in two columns (one on a narrow screen).
+  Takes `items`, a list from _data/media.yml. The first half, rounded up, fills the
+  first column and the rest the second.
+{% endcomment %}
+{% assign first_column_size = include.items.size | plus: 1 | divided_by: 2 %}
+<div class="media-list">
+  <div class="media-list-column">
+    {% for item in include.items limit: first_column_size %}
+      {% include media/entry.liquid item=item %}
+    {% endfor %}
+  </div>
+  {% if include.items.size > first_column_size %}
+    <div class="media-list-column">
+      {% for item in include.items offset: first_column_size %}
+        {% include media/entry.liquid item=item %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

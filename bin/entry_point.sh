@@ -21,6 +21,10 @@ manage_gemfile_lock() {
 
 start_jekyll() {
     manage_gemfile_lock
+    # Bundler 4 will not load a gem that comes from git (jekyll-terser) while there is no
+    # Gemfile.lock, so write a new one first: from the gems already installed when they are
+    # enough (which also works offline), otherwise by downloading what is missing.
+    bundle install --local || bundle install
     bundle exec jekyll serve --watch --port=8080 --host=0.0.0.0 --livereload --verbose --trace --force_polling &
 }
 

@@ -1,0 +1,27 @@
+{% comment %}
+  The row that opens an entry on the Media page: outlet logo on the left, date on the right.
+  Takes `item`, an entry from _data/media.yml.
+{% endcomment %}
+{%- assign outlet = site.data.media.outlets[include.item.outlet] -%}
+{%- assign date_text = include.item.date | append: '' -%}
+{%- assign date_parts = date_text | split: '-' -%}
+{%- if date_parts.size > 1 -%}
+  {%- assign date_label = date_parts[0] | append: '-' | append: date_parts[1] | append: '-01' | date: '%b %Y' -%}
+{%- else -%}
+  {%- assign date_label = date_text -%}
+{%- endif -%}
+<div class="media-meta">
+  <img
+    class="media-logo{% if outlet.invert_on_dark %} media-logo-invert{% endif %}"
+    src="{{ outlet.logo | prepend: '/assets/img/media/logos/' | relative_url }}"
+    alt="{{ outlet.name }}"
+    style="height: {{ include.item.logo_height | default: outlet.height | divided_by: 16.0 }}rem"
+  >
+  <span>
+    {%- if include.item.kind %}{{ include.item.kind }} · {% endif -%}
+    <time datetime="{{ date_text }}">{{ date_label }}</time>
+    {%- if include.item.lang %}
+      · <abbr title="In {{ site.data.media.languages[include.item.lang] }}">{{ include.item.lang | upcase }}</abbr>
+    {%- endif -%}
+  </span>
+</div>

@@ -1,0 +1,231 @@
+# Content of the Media page. The template is _pages/media.md (with the pieces in
+# _includes/media/) and the styles are in _sass/_media.scss.
+#
+# Adding an article
+#   Put a new entry at the TOP of `featured` or `quoted`. Each list is shown in
+#   the order written here (newest first) and the page splits it into its two
+#   columns on its own.
+#
+#     - outlet: time            # a key from `outlets` below
+#       date: "2026-08-04"      # "YYYY-MM-DD" or "YYYY-MM", never the year alone; shown as "Aug 2026"
+#       lang: fr                # only for pieces not in English (see `languages`)
+#       url: https://…
+#       title: "Headline as published"
+#
+# Adding an outlet
+#   Save its logo in assets/img/media/logos/, cropped tight to the artwork, and
+#   add it to `outlets` with the height in pixels it should be shown at. Logos
+#   vary a lot in shape, so that height is tuned by eye: roughly 15-20 for a long
+#   wordmark, 28-36 for a stacked or boxed logo. If the logo is dark lettering on
+#   a transparent background, also give it `invert_on_dark: true`, or it vanishes
+#   on the site's dark theme.
+#
+# Text goes into the page as HTML: write &amp; for an ampersand, and &nbsp; for
+# the non-breaking space French puts before : and ? and inside « ».
+
+outlets:
+  time:
+    name: TIME
+    logo: time.png
+    height: 20
+  ai-frontiers:
+    name: AI Frontiers
+    logo: ai-frontiers.png
+    height: 22
+    invert_on_dark: true
+  techcrunch:
+    name: TechCrunch
+    logo: techcrunch.png
+    height: 30
+    invert_on_dark: true
+  semafor:
+    name: Semafor
+    logo: semafor.png
+    height: 15
+    invert_on_dark: true
+  the-guardian:
+    name: The Guardian
+    logo: the-guardian.jpg
+    height: 28
+  ainvest:
+    name: AInvest
+    logo: ainvest.png
+    height: 20
+  franceinfo:
+    name: franceinfo
+    logo: franceinfo.png
+    height: 18
+    invert_on_dark: true
+  france-24:
+    name: France 24
+    logo: france-24.png
+    height: 32
+  euractiv:
+    name: Euractiv
+    logo: euractiv.png
+    height: 28
+  rapporteur:
+    name: Rapporteur
+    logo: rapporteur.png
+    height: 20
+    invert_on_dark: true
+  axios:
+    name: Axios
+    logo: axios.png
+    height: 18
+    invert_on_dark: true
+  le-figaro:
+    name: Le Figaro
+    logo: le-figaro.png
+    height: 24
+  de-standaard:
+    name: De Standaard
+    logo: de-standaard.png
+    height: 34
+    invert_on_dark: true
+  mit-technology-review:
+    name: MIT Technology Review
+    logo: mit-technology-review.png
+    height: 36
+    invert_on_dark: true
+
+# Shown as "FR" next to the date, and as "In French" on hover and in On air.
+languages:
+  fr: French
+  nl: Dutch
+
+# My op-eds. `logo_height` overrides the outlet's height for this larger layout.
+opeds:
+  - outlet: time
+    logo_height: 26
+    kind: Op-ed
+    date: "2025-02"
+    url: https://time.com/7213772/paris-ai-summit-must-set-global-standards/
+    title: "Leaders at the Paris AI Summit Must Set Global Standards or Risk a Destructive Race"
+    summary: "The Paris AI Summit could be a turning point for global AI governance."
+    byline: "Henry Papadatos and Chloé Touzet"
+
+  - outlet: ai-frontiers
+    kind: Essay
+    date: "2025-07"
+    url: https://ai-frontiers.org/articles/how-the-eus-code-of-practice-advances-ai-safety
+    title: "How the EU’s Code of Practice Advances AI Safety"
+    summary: "The Code provides a powerful incentive to push frontier developers toward measurably safer practices."
+    byline: "Henry Papadatos"
+
+# Work featured in.
+featured:
+  - outlet: techcrunch
+    date: "2026-08-04"
+    url: https://techcrunch.com/2026/08/04/open-weight-ai-models-are-catching-up-to-the-frontier-the-safety-gap-remains/
+    title: "Open-weight AI models are catching up to the frontier. The safety gap remains"
+
+  - outlet: time
+    date: "2025-07"
+    url: https://time.com/7302757/anthropic-xai-meta-openai-risk-management-2/
+    title: "How Anthropic, xAI, Meta and OpenAI score on risk management"
+
+  - outlet: semafor
+    date: "2025-07-18"
+    url: https://www.semafor.com/article/07/18/2025/ai-risk-management-practices-are-severely-lacking-report-says
+    title: "AI risk management practices are severely lacking, report says"
+
+  - outlet: the-guardian
+    date: "2025-07-17"
+    url: https://www.theguardian.com/technology/2025/jul/17/ai-firms-unprepared-for-dangers-of-building-human-level-systems-report-warns
+    title: "AI firms unprepared for dangers of building human-level systems, report warns"
+
+  - outlet: ainvest
+    date: "2025-07"
+    url: https://www.ainvest.com/news/xai-faces-criticism-top-researchers-allegedly-lax-safety-practices-2507/
+    title: "xAI faces criticism from top researchers over allegedly lax safety practices"
+
+  - outlet: techcrunch
+    date: "2025-05-13"
+    url: https://techcrunch.com/2025/05/13/xais-promised-safety-report-is-mia/
+    title: "xAI’s promised safety report is MIA"
+
+  - outlet: franceinfo
+    date: "2025-05"
+    lang: fr
+    url: https://www.franceinfo.fr/internet/intelligence-artificielle/pourquoi-grok-l-ia-d-elon-musk-s-est-elle-mise-a-parler-a-tout-va-de-genocide-blanc-en-afrique-du-sud_7252179.html
+    title: "Pourquoi Grok, l’IA d’Elon Musk, s’est-elle mise à parler à tout-va de «&nbsp;génocide blanc&nbsp;» en Afrique du Sud&nbsp;?"
+
+  - outlet: france-24
+    date: "2025-01-17"
+    url: https://www.france24.com/en/tv-shows/tech-24/20250117-top-ai-companies-score-badly-on-risk-and-safety-assessments-ahead-of-paris-summit
+    title: "Top AI companies score badly on risk and safety assessments ahead of Paris summit"
+
+  - outlet: time
+    date: "2024-10"
+    url: https://time.com/7026972/saferai-study-xai-meta/
+    title: "SaferAI study rates xAI and Meta lowest on risk management"
+
+  - outlet: euractiv
+    date: "2024-10"
+    url: https://www.euractiv.com/section/digital/news/top-ai-companies-suffer-from-poor-ai-risk-management-says-french-non-profit/
+    title: "Top AI companies suffer from poor AI risk management, says French non-profit"
+
+# Quoted in.
+quoted:
+  - outlet: rapporteur
+    date: "2026-10-22"
+    url: https://www.rapporteur.com/news/how-eu-ai-testers-could-be-set-up-for-success/
+    title: "How EU AI testers could be set up for success"
+
+  - outlet: euractiv
+    date: "2026-09-14"
+    url: https://www.euractiv.com/news/ai-jailbreakers-test-eu-safety-rules/
+    title: "AI jailbreakers test EU safety rules"
+
+  - outlet: axios
+    date: "2026-09-18"
+    url: https://www.axios.com/2026/09/18/ai-safety-evaluators-metr-white-house-trump
+    title: "Inside the scramble for trusted AI cops"
+
+  - outlet: le-figaro
+    date: "2026-09-15"
+    lang: fr
+    url: https://www.lefigaro.fr/secteur/high-tech/dispersee-et-sans-cadre-l-evaluation-de-la-securite-des-modeles-d-ia-en-plein-brouillard-20260915
+    title: "Dispersée et sans cadre, l’évaluation de la sécurité des modèles d’IA en plein brouillard"
+
+  - outlet: de-standaard
+    date: "2026-09-18"
+    lang: nl
+    url: https://www.standaard.be/media-en-cultuur/de-ai-bedrijven-hebben-de-problemen-niet-onder-controle-maar-europa-is-niet-machteloos/161609210.html
+    title: "De AI-bedrijven hebben de problemen niet onder controle, maar Europa is niet machteloos"
+
+  - outlet: the-guardian
+    date: "2026-01-06"
+    url: https://www.theguardian.com/technology/2026/jan/06/leading-ai-expert-delays-timeline-possible-destruction-humanity
+    title: "Leading AI expert delays timeline for possible destruction of humanity"
+
+  - outlet: mit-technology-review
+    date: "2025-05-30"
+    url: https://www.technologyreview.com/2025/05/30/1117551/this-benchmark-used-reddits-aita-to-test-how-much-ai-models-suck-up-to-us/
+    title: "This benchmark used Reddit’s AITA to test how much AI models suck up to us"
+
+# On air: podcasts and interviews, most recent first. `image` is a 16:9 picture
+# in assets/img/media/. `caption` is optional: it prints a title band over a
+# picture that has none of its own (a video still, say).
+on_air:
+  - kind: Interview
+    lang: fr
+    url: https://www.smartrezo.com/n31-france/vd25808-politiques-numeriques-pol-n-colloque-sur-les-dangers-de-l-ia-faut-il-appuyer-sur-pause.html
+    image: interview-poln-senat.jpg
+    title: "Dangers de l’IA&nbsp;: faut-il appuyer sur pause&nbsp;?"
+    caption:
+      kicker: "POL/N · Colloque au Sénat"
+      title: "IA&nbsp;: faut-il appuyer sur pause&nbsp;?"
+
+  - kind: Podcast
+    lang: fr
+    url: https://www.youtube.com/watch?v=-_qFvPo-EVc
+    image: podcast-ia-course-precipice.jpg
+    title: "IA&nbsp;: la course vers le précipice"
+
+  - kind: Podcast
+    lang: fr
+    url: https://www.youtube.com/watch?v=mOlwq47JIeE
+    image: podcast-gouverner-ia.jpg
+    title: "Gouverner l’intelligence artificielle"

@@ -30,6 +30,10 @@
   type="text/css"
   href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
 >
+{% if page.google_fonts %}
+  <!-- Fonts only this page uses -->
+  <link rel="stylesheet" type="text/css" href="{{ page.google_fonts | escape }}">
+{% endif %}
 
 <!-- Code Syntax Highlighting -->
 <link

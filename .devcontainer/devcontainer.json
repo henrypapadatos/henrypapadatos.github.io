@@ -12,6 +12,11 @@
     "ghcr.io/devcontainers-contrib/features/prettier:1": {}
   },
 
+  // The image keeps its gems in /usr/local/bundle, which belongs to root, so the vscode user cannot
+  // install the site's gems there. Hand the folder over before the image's own setup step runs
+  // `bundle install`.
+  "onCreateCommand": "sudo chown -R vscode:vscode /usr/local/bundle",
+
   // Optionally: run jekyll serve automatically on container entering using the Docker entrypoint
   "postAttachCommand": "./bin/entry_point.sh",
 

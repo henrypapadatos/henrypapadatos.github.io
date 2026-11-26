@@ -1,0 +1,385 @@
+/*******************************************************************************
+ * Media page
+ *
+ * Markup: _pages/media.md and _includes/media/. Content: _data/media.yml.
+ * Set in DM Sans and Newsreader, which only this page loads (see `google_fonts`
+ * in its front matter). The rest of the site is in Roboto; this page keeps its
+ * own type, and its large masthead, to read like a newspaper.
+ ******************************************************************************/
+
+@use "sass:math";
+
+// Type sizes below are written as the pixels they come to at a 16px text size
+// and set in rem, like the rest of the site, so they grow with the browser's
+// text size the way the other pages do.
+@function media-rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+$media-sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$media-serif: Newsreader, Georgia, "Times New Roman", serif;
+
+// This page runs wider than the rest of the site. The class is put on the main
+// container by `container_class` in the page's front matter.
+.container.container-media {
+  max-width: 1180px; // 1116px of content plus the side padding
+  padding-left: clamp(20px, 5vw, 32px);
+  padding-right: clamp(20px, 5vw, 32px);
+}
+
+// A hairline in the gap to the left of a column, `$offset` being half that gap.
+// Every column draws one. The row they sit in has `clip-path: inset(-8px)`,
+// which cuts off the ones that land outside it: the first column's, and all of
+// them once the columns have stacked. The 8px is room for a link's focus ring.
+@mixin media-column-rule($offset) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -$offset;
+    width: 1px;
+    background: var(--media-rule-strong);
+  }
+}
+
+.media-page {
+  --media-ink: #1f2135;
+  --media-ink-soft: #4a475a; // summaries and bylines
+  --media-ink-muted: #57536a; // dates and labels
+  --media-accent: var(--global-theme-color);
+  --media-rule: rgba(31, 33, 53, 0.16);
+  --media-rule-strong: rgba(31, 33, 53, 0.2);
+
+  // Added to the space the layout already leaves around the page content, this
+  // puts the masthead 56px below the navbar and 96px of room under the last entry.
+  padding: 8px 0 28px;
+  color: var(--media-ink);
+  font-family: $media-sans;
+  font-weight: 400;
+  line-height: normal;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  // The theme gives every p, div, span and heading a colour of its own. Here
+  // text takes the colour of whatever it sits in.
+  div,
+  span,
+  p,
+  h1,
+  h2,
+  h3 {
+    color: inherit;
+  }
+
+  // Links stay ink; only the headline inside one reacts to the pointer.
+  a {
+    color: var(--media-ink);
+    text-decoration: none;
+    transition: none;
+
+    &:hover {
+      color: var(--media-ink);
+      text-decoration: none;
+
+      .media-hl {
+        color: var(--media-accent);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.16em;
+      }
+
+      .media-cover img {
+        filter: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--media-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  // Deep links such as /media/#on-air land below the fixed navbar.
+  section,
+  aside {
+    scroll-margin-top: 5rem;
+  }
+
+  // Masthead
+
+  .media-masthead {
+    h1 {
+      margin: 0;
+      padding: 30px 0 22px;
+      font-family: $media-serif;
+      font-size: clamp(#{media-rem(64)}, 8.125vw, #{media-rem(104)});
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      text-align: center;
+    }
+  }
+
+  // Section headings
+
+  .media-heading {
+    margin: 0;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--media-accent);
+    color: var(--media-accent);
+    font-family: inherit;
+    font-size: media-rem(16);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  // Logo and date row at the top of an entry
+
+  .media-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: media-rem(32);
+    color: var(--media-ink-muted);
+    font-size: media-rem(13);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    abbr {
+      border: 0;
+      cursor: inherit;
+      text-decoration: none;
+    }
+  }
+
+  // Each logo's height is set inline, from _data/media.yml.
+  .media-logo {
+    display: block;
+    flex: none;
+    width: auto;
+  }
+
+  // My op-eds
+
+  .media-opeds {
+    padding: 40px 0 44px;
+
+    .media-heading {
+      margin-bottom: 28px;
+    }
+  }
+
+  .media-opeds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 64px 111px;
+    clip-path: inset(-8px);
+  }
+
+  .media-oped {
+    @include media-column-rule(56px);
+
+    // The same idea across: a hairline in the gap above, which shows only
+    // once the op-eds have stacked.
+    &::after {
+      content: "";
+      position: absolute;
+      top: -32px;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: var(--media-rule);
+    }
+  }
+
+  .media-oped-title {
+    margin: 18px 0 0;
+    font-family: inherit;
+    font-size: clamp(#{media-rem(30)}, 2.9vw, #{media-rem(37)});
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .media-oped-summary {
+    margin: 14px 0 0;
+    color: var(--media-ink-soft);
+    font-family: $media-serif;
+    font-size: media-rem(22);
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  .media-oped-byline {
+    margin: 14px 0 0;
+    color: var(--media-ink-soft);
+    font-size: media-rem(15);
+    line-height: 1.4;
+  }
+
+  // Lower part of the page: the two article lists, with On air alongside
+
+  // No rule between the op-eds and this part: with the 44px under the op-eds,
+  // the padding leaves the same 56px there is between the two article lists.
+  .media-lower {
+    padding-top: 12px;
+  }
+
+  .media-lower-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 92px;
+    clip-path: inset(-8px);
+  }
+
+  .media-lower-main {
+    display: flex;
+    flex: 999 1 560px;
+    flex-direction: column;
+    gap: 56px;
+    min-width: 0;
+  }
+
+  // Article lists (Work featured in, Quoted in)
+
+  .media-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    column-gap: 45px;
+    clip-path: inset(-8px);
+  }
+
+  .media-list-column {
+    display: flex;
+    flex-direction: column;
+    @include media-column-rule(23px);
+  }
+
+  .media-entry {
+    border-bottom: 1px solid var(--media-rule);
+
+    > a {
+      display: block;
+      padding: 22px 0;
+    }
+  }
+
+  .media-entry-title {
+    margin: 12px 0 0;
+    font-family: inherit;
+    font-size: media-rem(21);
+    font-weight: 300;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  // On air
+
+  .media-onair {
+    flex: 1 1 342px;
+    min-width: 0;
+    @include media-column-rule(46px);
+
+    .media-entry > a {
+      padding: 18px 0 22px;
+    }
+
+    .media-entry-title {
+      margin-top: 8px;
+      font-family: $media-serif;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .media-onair-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    column-gap: 32px;
+  }
+
+  .media-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    // Toned down until the entry is hovered.
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.55);
+      transition: filter 0.2s ease;
+    }
+  }
+
+  .media-cover-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px 10px;
+    background: rgba(31, 33, 53, 0.88);
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+
+  .media-cover-kicker {
+    color: #efdac5;
+    font-size: media-rem(11);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+  }
+
+  .media-cover-title {
+    font-size: media-rem(15);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+  }
+
+  .media-kicker {
+    margin-top: 16px;
+    color: var(--media-ink-muted);
+    font-size: media-rem(13);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+// Dark theme. The design was drawn on the light theme only; this carries its
+// hierarchy of ink, softer ink and hairlines over to the dark background.
+html[data-theme="dark"] .media-page {
+  --media-ink: var(--global-text-color);
+  --media-ink-soft: #c3c2cb;
+  --media-ink-muted: #a3a2ae;
+  --media-rule: rgba(255, 255, 255, 0.16);
+  --media-rule-strong: rgba(255, 255, 255, 0.2);
+
+  // Logos drawn in dark lettering (`invert_on_dark` in _data/media.yml) are
+  // flipped to light. The hue rotation puts their colours back where they were.
+  .media-logo-invert {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}

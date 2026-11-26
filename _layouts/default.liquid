@@ -22,7 +22,8 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5 {% if toc_sidebar_position != '' %}container-toc{% endif %}" role="main">
+    {% comment %} A page can set its own container width with `container_class` in its front matter. {% endcomment %}
+    <div class="container mt-5 {% if toc_sidebar_position != '' %}container-toc{% endif %} {{ page.container_class }}" role="main">
       {% if toc_sidebar_position != '' %}
         {% if toc_sidebar_position == 'right' %}
           <div class="row">
