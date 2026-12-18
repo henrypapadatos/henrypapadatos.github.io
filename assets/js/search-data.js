@@ -30,18 +30,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/media/";
           },
-        },{id: "post-frontier-ai-safety-and-governance-2026-risk-understanding-and-coordinated-governance",
-      
-        title: "Frontier AI Safety and Governance 2026: Risk Understanding and Coordinated Governance",
-      
-      description: "Glad to have contributed to this report from the World Internet Conference, led by Prof. Yi Zeng and Seán Ó hÉigeartaigh. It contributes to building a common understanding between the US and China, which is much needed.",
-      section: "Posts",
-      handler: () => {
-        
-          window.location.href = "/blog/2026/frontier-ai-safety-and-governance-2026/";
-        
-      },
-    },{id: "post-ai-is-turning-cyber-defence-into-a-losing-race",
+        },{id: "post-ai-is-turning-cyber-defence-into-a-losing-race",
       
         title: "AI is turning cyber defence into a losing race",
       
