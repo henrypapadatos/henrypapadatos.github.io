@@ -88,6 +88,11 @@ outlets:
     logo: mit-technology-review.png
     height: 36
     invert_on_dark: true
+  ai-weekly:
+    name: AI Weekly
+    logo: ai-weekly.png
+    height: 28
+    invert_on_dark: true
 
 # Shown as "FR" next to the date, and as "In French" on hover and in On air.
 languages:
@@ -168,6 +173,11 @@ featured:
 
 # Quoted in.
 quoted:
+  - outlet: ai-weekly
+    date: "2026-12-10"
+    url: https://aiweekly.co/alerts/frontier-model-forum-sets-ai-safety-rules-with-no-outside-audit
+    title: "Frontier Model Forum sets AI safety rules with no outside audit"
+
   - outlet: rapporteur
     date: "2026-10-22"
     url: https://www.rapporteur.com/news/how-eu-ai-testers-could-be-set-up-for-success/
