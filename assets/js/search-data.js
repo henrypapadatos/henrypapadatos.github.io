@@ -30,7 +30,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/media/";
           },
-        },{id: "post-building-a-high-talent-density-organization",
+        },{id: "post-frontier-ai-safety-and-governance-2026-risk-understanding-and-coordinated-governance",
+      
+        title: "Frontier AI Safety and Governance 2026: Risk Understanding and Coordinated Governance",
+      
+      description: "Glad to have contributed to this report from the World Internet Conference, led by Prof. Yi Zeng and Seán Ó hÉigeartaigh. It contributes to building a common understanding between the US and China, which is much needed.",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/frontier-ai-safety-and-governance-2026/";
+        
+      },
+    },{id: "post-ai-is-turning-cyber-defence-into-a-losing-race",
+      
+        title: "AI is turning cyber defence into a losing race",
+      
+      description: "AI-enabled attacks are rapidly getting better and cheaper, while defenders are held back by scarce resources and slow processes. This asymmetry is not a law of nature. How hard AI-powered cyber disruption hits depends on what we do now.",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/ai-is-turning-cyber-defence-into-a-losing-race/";
+        
+      },
+    },{id: "post-building-a-high-talent-density-organization",
       
         title: "Building a high talent density organization",
       
