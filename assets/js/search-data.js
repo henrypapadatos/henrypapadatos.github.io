@@ -30,7 +30,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/media/";
           },
-        },{id: "post-ai-is-turning-cyber-defence-into-a-losing-race",
+        },{id: "post-speaking-at-the-élysée-on-ai-safety-and-security",
+      
+        title: "Speaking at the Élysée on AI safety and security",
+      
+      description: "On Monday 9 November, President Macron invited me to a meeting at the Élysée on AI safety and security. I spoke after 9 heads of government and 5 AI company leaders. Yoshua Bengio and I were the only two AI safety experts invited to speak.",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/speaking-at-the-elysee-on-ai-safety-and-security/";
+        
+      },
+    },{id: "post-ai-is-turning-cyber-defence-into-a-losing-race",
       
         title: "AI is turning cyber defence into a losing race",
       
